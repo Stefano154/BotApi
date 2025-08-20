@@ -15,10 +15,10 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 # Manejador de comando !start
 @bot.command()
 async def start(ctx):
-    await ctx.send("¡Hola! Soy un bot que anuncia el pronóstico del tiempo.")
+    await ctx.send("¡Hola! Soy un bot que anuncia el pronóstico del tiempo y da datos curiosos.")
 
 @bot.command(name='clima')
-async def clima (ctx, ciudad: str):
+async def clima(ctx, ciudad: str):
     info_clima = api.consultar_clima(ciudad)
     if info_clima:
         await ctx.send(f"El clima en {ciudad} es: {info_clima}")
@@ -26,6 +26,12 @@ async def clima (ctx, ciudad: str):
     else:
         await ctx.send("No se pudo obtener el clima. Por favor, inténtalo de nuevo más tarde.")
         api.speak("No se pudo obtener el clima.")
+
+@bot.command(name='fact')
+async def fact(ctx):
+    dato = api.obtener_dato_curioso()
+    await ctx.send(f"💡 Dato curioso: {dato}")
+    api.speak(dato)
 
 # Iniciar el bot
 bot.run(token)
